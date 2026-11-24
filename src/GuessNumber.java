@@ -3,8 +3,6 @@ import java.util.Scanner;
 
 public class GuessNumber {
     static void main(String[] args){
-
-
         Random r = new Random();
         int answer = r.nextInt(100) + 1;
 
@@ -24,12 +22,6 @@ public class GuessNumber {
                 System.out.println("猜对啦！");
                 break;
             }
-
-
         }
-
-
-
-
     }
 }
