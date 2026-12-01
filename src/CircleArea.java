@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class CircleArea {
-     static void main(String[] args){
+     static void main(){
          Scanner sc = new Scanner(System.in);
          System.out.print("请输入圆的半径：");
          double r = sc.nextDouble();
