@@ -9,8 +9,7 @@ public class GuessNumberReplay {
             Scanner sc = new Scanner(System.in);
             System.out.print("请在1~100中猜一个数：");
             int guess = sc.nextInt();
-            if(guess>100){
-                System.out.println("请在1~100之间猜哦");
+            if(guess>100){                System.out.println("请在1~100之间猜哦");
             }else if(guess<1){
                 System.out.println("请在1~100之间猜哦");
             }else if(guess<answer){
