@@ -4,8 +4,8 @@ public class StudentDemo {
 
         Student s2 = new Student("李四",19,88.5);
 
-        s1.show();
-        s2.show();
+         System.out.println(s1);
+         System.out.println(s2);
     }
 
 }
