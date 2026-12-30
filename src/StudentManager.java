@@ -36,50 +36,35 @@ public class StudentManager {
             }else if (choice == 3) {
                 System.out.print("请输入需要查找的对象：");
                 String name = sc.next();
-                boolean found = false;
-                for (int i = 0; i < list.size(); i++) {
-                    if (name.equals(list.get(i).getName())) {
-                        System.out.println(list.get(i));
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
+                int i = findIndex(list,name);
+                if (i == -1) {
                     System.out.println("暂无该学生信息");
+                }else {
+                    System.out.println(list.get(i));
                 }
                 System.out.println();
             }else if (choice == 4) {
                 System.out.print("请输入需要修改的对象：");
                 String name = sc.next();
-                boolean found = false;
-                for (int i = 0; i < list.size(); i++) {
-                    if (name.equals(list.get(i).getName())) {
-                        System.out.print("请输入新成绩：");
-                        double score = sc.nextDouble();
-                        list.get(i).setScore(score);
-                        System.out.println("修改成功");
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
+                int i = findIndex(list,name);
+                if (i == -1) {
                     System.out.println("暂无该学生信息");
+                }else {
+                    System.out.println("请输入新的成绩：");
+                    double score = sc.nextDouble();
+                    list.get(i).setScore(score);
+                    System.out.println("修改成功");
                 }
                 System.out.println();
             }else if (choice == 5) {
                 System.out.print("请输入需要删除的对象：");
                 String name = sc.next();
-                boolean found = false;
-                for (int i = 0; i < list.size(); i++) {
-                    if (name.equals(list.get(i).getName())) {
-                        list.remove(i);
-                        System.out.println("删除成功");
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
+                int i = findIndex(list,name);
+                if (i == -1) {
                     System.out.println("暂无该学生信息");
+                }else {
+                    list.remove(i);
+                    System.out.println("删除成功");
                 }
                 System.out.println();
             }else if (choice == 0) {
@@ -88,5 +73,13 @@ public class StudentManager {
                 System.out.println("代码输入有误，请在0~5之间选择并输入");
             }
         }
+    }
+    public static int findIndex(ArrayList<Student> list , String name ) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getName().equals(name)){
+                return i;
+            }
+        }
+        return -1;
     }
 }
