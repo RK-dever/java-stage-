@@ -7,13 +7,7 @@ public class StudentManager {
         ArrayList<Student> list = new ArrayList<>();
 
         while(true){
-            System.out.println("1 添加学生");
-            System.out.println("2 显示全部");
-            System.out.println("3 成绩查找");
-            System.out.println("4 修改成绩");
-            System.out.println("5 删除");
-            System.out.println("0 退出");
-            System.out.print("请输入代码：");
+            printMenu();
             int choice = sc.nextInt();
             if (choice == 1){
                 System.out.print("请输入学生姓名：");
@@ -81,5 +75,14 @@ public class StudentManager {
             }
         }
         return -1;
+    }
+    public static void printMenu() {
+        System.out.println("1 添加学生");
+        System.out.println("2 显示全部");
+        System.out.println("3 成绩查找");
+        System.out.println("4 修改成绩");
+        System.out.println("5 删除");
+        System.out.println("0 退出");
+        System.out.print("请输入代码：");
     }
 }
